@@ -6,6 +6,11 @@ on:
   pull_request:
     branches: [ main ]
 
+permissions:
+  checks: write
+  actions: read
+  contents: read
+
 jobs:
   run-autograding-tests:
     runs-on: ubuntu-latest
