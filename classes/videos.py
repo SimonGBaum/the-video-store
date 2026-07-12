@@ -1,15 +1,15 @@
 class Video:
-    
+
     def __init__(self, title:str,
                 rating:str,
                 release_year:int,
-                copies_available:int
+                copies_available:int,
                 ) -> 'Video':
         self._title = title
         self._rating = rating
         self._release_year = release_year
         self._copies_available = copies_available    
-    
+
     
     
 ## Getters and Setters for Video Class
@@ -84,7 +84,7 @@ class Video:
         title = video_dict["title"]
         rating = video_dict["rating"]
         release_year = int(video_dict["release_year"])
-        copies_available = int(video_dict)
+        copies_available = video_dict
         return cls(title, rating, release_year, copies_available)
         
         

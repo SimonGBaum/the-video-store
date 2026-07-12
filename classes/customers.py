@@ -13,7 +13,7 @@ class Customer:
         self._account_type = account_type
         self._first_name = first_name
         self._last_name = last_name
-        self.current_video_rentals = current_video_rentals
+        self.current_video_rentals = current_video_rentals 
 
 
 
