@@ -82,8 +82,8 @@ class Customer:
         return self._current_video_rentals
 
 # Can Rent Method
-    def can_rent(self, video)->bool:
-        if video > 0:
+    def can_rent(self, account_type)->bool:
+        if account_type in self.ACCOUNT_TYPES:
             return True
         else:
             return False

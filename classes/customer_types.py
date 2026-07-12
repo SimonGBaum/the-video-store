@@ -20,6 +20,7 @@ class Customer_px(Customer):
     def can_rent(self, video):
         return self._account_type == 'px' and len(self.current_video_rentals) < self.max_rent
             
+            
 class Customer_pf(Customer):
 
     def __init__(self, id,
@@ -35,6 +36,8 @@ class Customer_pf(Customer):
                          last_name,
                          current_video_rentals)
         self.max_rent = max_rent
+
+
 class Customer_sx(Customer):
 
     def __init__(self, id,
@@ -51,6 +54,7 @@ class Customer_sx(Customer):
                          current_video_rentals)
         self.max_rent = max_rent
 
+
 class Customer_sf(Customer):
 
     def __init__(self, id,
@@ -66,3 +70,4 @@ class Customer_sf(Customer):
                          last_name,
                          current_video_rentals)
         self.max_rent = max_rent
+
