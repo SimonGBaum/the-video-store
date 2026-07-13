@@ -16,8 +16,17 @@ class Store:
 
 # ## Instance Methods for Store Class
 # # New Customer Method
-#     def new_customer(self)->None:
-#         pass
+    def new_customer(self)->None:
+        first_name = input("What is the first name of this customer?\n")
+        last_name = input("What is the last name of this customer?\n")
+        account_type = input("what is the account type? (sx/px/sf/pf)\n")
+        
+        new_id = Customer.generate_id()
+        customer_class = self.customer_types[account_type]
+        new_customer = customer_class(new_id, account_type, first_name, last_name, [])
+        
+        self.customers[new_id] = new_customer
+        return f"Success <{new_customer}>"
 
 # # Load Data Method
 #     def load_data(self)->dict:
