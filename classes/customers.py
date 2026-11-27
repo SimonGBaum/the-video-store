@@ -3,17 +3,18 @@ from classes.videos import Video
 class Customer:
     last_id = 0
     ACCOUNT_TYPES = ('sx', 'px', 'sf', 'pf')
+    max_rent = 1
     def __init__(self, id:int,
                  account_type:str,
                  first_name:str,
                  last_name:str,
                  current_video_rentals:list,
                  )-> 'Customer':
-        self._id = id
-        self._account_type = account_type
-        self._first_name = first_name
-        self._last_name = last_name
-        self.current_video_rentals = current_video_rentals 
+        self.id = id
+        self.account_type = account_type
+        self.first_name = first_name
+        self.last_name = last_name
+        self.current_video_rentals = current_video_rentals
 
 
 
@@ -36,7 +37,7 @@ class Customer:
 # Account Type Setter
     @account_type.setter
     def account_type(self, account_type):
-        if  account_type is not Customer.ACCOUNT_TYPES:
+        if account_type not in Customer.ACCOUNT_TYPES:
             raise ValueError(f"{account_type} is not in one of the predetermined account types.")
         self._account_type = account_type
 
@@ -47,7 +48,7 @@ class Customer:
 # First Name Setter
     @first_name.setter
     def first_name(self, first_name):
-        if first_name is not first_name.isalpha():
+        if not first_name.isalpha():
             raise ValueError(f"{first_name} must be only letters.")
         self._first_name = first_name
 
@@ -58,7 +59,7 @@ class Customer:
 # Last Name Setter
     @last_name.setter
     def last_name(self, last_name):
-        if last_name is not last_name.isalpha():
+        if not last_name.isalpha():
             raise ValueError(f"{last_name} must be only letters.")
         self._last_name = last_name
 
@@ -82,11 +83,8 @@ class Customer:
         return self._current_video_rentals
 
 # Can Rent Method
-    def can_rent(self, account_type)->bool:
-        if account_type in self.ACCOUNT_TYPES:
-            return True
-        else:
-            return False
+    def can_rent(self, video)->bool:
+        return len(self.current_video_rentals) < self.max_rent
 
 # Add Rental
     def add_rental(self, video)->None:
@@ -108,8 +106,8 @@ class Customer:
 # Generate ID Method
     @classmethod
     def generate_id(cls)->None:
-        cls.last_id += 1
-        return cls.last_id
+        Customer.last_id += 1
+        return Customer.last_id
 
 # Create Customer Method
     @classmethod
@@ -118,5 +116,6 @@ class Customer:
         id = cls.generate_id()
         first_name = customer_info["first_name"]
         last_name = customer_info["last_name"]
-        current_video_rentals = list(customer_info["current_video_rentals"])
+        rentals = customer_info["current_video_rentals"]
+        current_video_rentals = rentals.split("/") if rentals else []
         return cls(id, account_code, first_name, last_name, current_video_rentals)
