@@ -117,5 +117,5 @@ class Customer:
         first_name = customer_info["first_name"]
         last_name = customer_info["last_name"]
         rentals = customer_info["current_video_rentals"]
-        current_video_rentals = rentals.split("/") if rentals else []
+        current_video_rentals = [title.title() for title in rentals.split("/")] if rentals else []
         return cls(id, account_code, first_name, last_name, current_video_rentals)
